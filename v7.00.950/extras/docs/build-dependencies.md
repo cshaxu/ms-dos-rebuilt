@@ -7,7 +7,7 @@ after success or failure. Every invocation uses a new build directory.
 
 | Dependency | Location / record |
 | --- | --- |
-| NMAKE, MASM, ML, C 6.00, LINK, LIB, BUILDIDX, RELOC, NOSRVBLD | `O:/repos.hobby/ms-dos-archaeology/v6.0/c6ers/tools6/bin` |
+| NMAKE, MASM, ML, C 6.00, LINK, LIB, BUILDIDX, RELOC, NOSRVBLD | `O:/repos.external/ms-dos-archaeology/v6.0/c6ers/tools6/bin` |
 | C 6.00 headers and small-model runtime | The same `tools6/include` and `tools6/lib/slibce.lib` |
 | STRIPZ | `O:/repos.hobby/ntvdm64/tools/opennt/tools16/stripz.exe` |
 | DOSBox 0.74-3 | `C:/Program Files (x86)/DOSBox-0.74-3/DOSBox.exe` |

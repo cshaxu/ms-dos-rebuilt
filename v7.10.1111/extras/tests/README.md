@@ -8,6 +8,7 @@ After generating the fixture ASM in the stage bios directory, copy the chosen BA
 copy /b /y probe.bat build.bat
 if exist BUILD.OK del BUILD.OK
 runner.exe "%DOSBOX%" "%CD%" "\"%DOSBOX%\" -noconsole -conf \"%CD%\build.conf\""
+if errorlevel 1 exit /b 1
 findstr /x /c:"PASS " /c:"PASS" BUILD.OK
 ```
 

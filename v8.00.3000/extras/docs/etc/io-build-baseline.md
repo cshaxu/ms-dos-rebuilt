@@ -1,6 +1,6 @@
 # T29 S2 IO.SYS comparison baseline
 
-Run `v8.00.3000\extras\build.cmd io-baseline` from a checkout with the frozen IO.SYS target in `v8.00.3000\extras\baselines\targets`. The command builds the effective v7.10.2222 IO source at `0e557eb928f84339d1718c82e15fbfe163526aa8`, using the pinned v7.10.1998 tree and the 2222 overlay from that commit. It runs the inherited assembler, linker and packaging steps, checks the 2222 output hash and decodes the 3000 target into a separate payload file. COMMAND remains the default build invocation.
+The baseline experiment below was completed during T29 and retired from the build entry in T30. Use `extras\build.cmd io` from the v8.00.3000 directory for the native Me image build and publication. The historical experiment built the frozen 2222 IO source, verified its output, and decoded/re-encoded the separate Me target. Its retained evidence describes that completed experiment.
 
 Stage `io-17513-19154` built the reference from source and exited 0. Its IO.SYS was independently compared byte by byte with the verified 2222 copy. Its decoded payload independently matches the earlier read-only decode. The before and after input snapshots match. A focused configuration link with explicit DOS 8.3 output names reproduced both CONFIG-R.EXE and CONFIG-R.MAP. All 242 staged baseline paths in bios, dos, inc and lang match the corresponding 2222 source byte for byte.
 
