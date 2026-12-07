@@ -14,7 +14,7 @@ Compile extract.c with the native C compiler. Arguments:
     extract regread.asm regstr.asm configio.asm prefix.asm suffix.asm cptest.asm
 
 Copy generated cptest.asm to the existing build stage's bios directory and
-compact.bat / compact.cmd to the stage root; run compact.cmd there. An optional
+compact.bat to the stage root as build.bat; use the [shared execution instructions](../README.md). An optional
 eighth command-line token includes the old RegRelocateIndex for the pre-fix
 negative control. That control assembles/links but exits FAIL; the corrected
 source exits PASS. Do not run this concurrently with another stage build.

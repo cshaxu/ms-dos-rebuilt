@@ -4,7 +4,7 @@ Use the shared extract.c with its final `grow` argument:
 
     extract regread.asm regstr.asm configio.asm grow-prefix.asm grow-suffix.asm cptest.asm grow
 
-Run with compact.cmd in the existing isolated build stage, as described in
+Run with the shared private-desktop runner in the existing isolated build stage, as described in
 README.md. This includes the actual RegGrowDataBlock, RegDirtyDataBlock,
 RegPackDataBlock, RegIndexBlock, RegCopyBytes and RegMoveMemory routines.
 Only ConfigRealloc is controlled, returning the same preallocated buffer or

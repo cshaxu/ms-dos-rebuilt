@@ -32,7 +32,7 @@ set "TEMP=%STAGE%"
 set "TMP=%STAGE%"
 set "HASHLOG=%STAGE%\hash.tmp"
 set "HASH_COUNT=0"
-set "C6=O:\repos.hobby\ms-dos-archaeology\v6.0\c6ers\tools6"
+set "C6=O:\repos.external\ms-dos-archaeology\v6.0\c6ers\tools6"
 set "CRTLIB=O:\repos.external\OpenNT\public\sdk\lib16\llibce.lib"
 echo Build directory: %STAGE%
 echo [1/8] Checking historical tools and compiling native support...

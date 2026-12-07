@@ -34,7 +34,7 @@ set "HASH_COUNT=0"
 set "BASE_COMMIT=06366005ac97ac8c6a5f2c58f4b02825a88883a2"
 set "BASE=%STAGE%\v7.10.1998"
 set "SUPPORT=%BASE%\extras\tools\dosbuild"
-set "C6=O:\repos.hobby\ms-dos-archaeology\v6.0\c6ers\tools6"
+set "C6=O:\repos.external\ms-dos-archaeology\v6.0\c6ers\tools6"
 set "CRTLIB=O:\repos.external\OpenNT\public\sdk\lib16\llibce.lib"
 echo Build directory: %STAGE%
 echo [1/8] Extracting the frozen source and checking historical tools...
@@ -216,9 +216,11 @@ if /i "%DIGEST%"=="%~2" exit /b 0
 echo ERROR: Hash mismatch: %~1
 exit /b 1
 :tool
-call :check "%~2" "%~3"
+set "TOOL_SOURCE=%~2"
+set "TOOL_SOURCE=%TOOL_SOURCE:O:\repos.hobby\ms-dos-archaeology=O:\repos.external\ms-dos-archaeology%"
+call :check "%TOOL_SOURCE%" "%~3"
 if errorlevel 1 exit /b 1
-copy /b "%~2" "%STAGE%\tools\%~1" >nul
+copy /b "%TOOL_SOURCE%" "%STAGE%\tools\%~1" >nul
 exit /b %errorlevel%
 :target
 if /i "%~1"=="IO.SYS" set "EXPECTED=2db8f238742c374f264ead1c44f87d69af42c24688a3a80f7d9657bc952d5d20"

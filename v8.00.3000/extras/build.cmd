@@ -1,9 +1,5 @@
 @echo off
-if /i "%~1"=="io-baseline" goto io_baseline
 if /i "%~1"=="io" goto io_image
-if /i "%~1"=="io-core" goto io_core
-if /i "%~1"=="io-kernel" goto io_core
-if /i "%~1"=="io-bios" goto io_core
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0.."
 if errorlevel 1 goto entry_failed
@@ -40,7 +36,7 @@ set "BASE_COMMIT=0e557eb928f84339d1718c82e15fbfe163526aa8"
 set "BASE=%STAGE%\v7.10.1998"
 set "SE=%STAGE%\v7.10.2222"
 set "SUPPORT=%BASE%\extras\tools\dosbuild"
-set "C6=O:\repos.hobby\ms-dos-archaeology\v6.0\c6ers\tools6"
+set "C6=O:\repos.external\ms-dos-archaeology\v6.0\c6ers\tools6"
 echo Build directory: %STAGE%
 echo [1/5] Extracting the frozen source and checking historical tools...
 git -C "%ROOT%\.." archive --format=tar --output="%STAGE%\base.tar" %BASE_COMMIT% v7.10.1998/cmd v7.10.1998/inc v7.10.1998/lang v7.10.1998/extras/tools v7.10.2222/cmd v7.10.2222/inc v7.10.2222/lang
@@ -170,9 +166,11 @@ if /i "%DIGEST%"=="%~2" exit /b 0
 echo ERROR: Hash mismatch: %~1
 exit /b 1
 :tool
-call :check "%~2" "%~3"
+set "TOOL_SOURCE=%~2"
+set "TOOL_SOURCE=%TOOL_SOURCE:O:\repos.hobby\ms-dos-archaeology=O:\repos.external\ms-dos-archaeology%"
+call :check "%TOOL_SOURCE%" "%~3"
 if errorlevel 1 exit /b 1
-copy /b "%~2" "%STAGE%\tools\%~1" >nul
+copy /b "%TOOL_SOURCE%" "%STAGE%\tools\%~1" >nul
 exit /b %errorlevel%
 :target
 set "EXPECTED=1a098dd8a6b8d2bc288e199ad73da46a4cea1e23e5d2882691f277dd4abe0ece"
@@ -225,14 +223,7 @@ echo FAIL: inspect logs in this directory. > "%STAGE%\result.txt"
 echo ERROR: Build failed. Logs: %STAGE%
 exit /b 1
 
-:io_baseline
-call "%~dp0tools\iobase.cmd"
-exit /b %errorlevel%
-
-:io_core
-call "%~dp0tools\iobase.cmd" core
-exit /b %errorlevel%
 
 :io_image
-call "%~dp0tools\iobase.cmd" image
+call "%~dp0tools\iobase.cmd"
 exit /b %errorlevel%

@@ -2,7 +2,7 @@
 
     extract regread.asm regstr.asm configio.asm create-prefix.asm create-suffix.asm cptest.asm create
 
-Run through compact.cmd in the existing isolated stage. Uses actual
+Run through the shared private-desktop runner in the existing isolated stage. Uses actual
 RegAppendDataBlock, RegNewDataBlock, RegIndexBlock, RegBlockEndOffset,
 RegDirtyHeader and RegFreeDataBlock. Allocation/reallocation/free are controlled;
 the reallocator returns the same table buffer. Moving-table reallocation and

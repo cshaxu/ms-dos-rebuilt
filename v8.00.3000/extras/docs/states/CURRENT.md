@@ -318,3 +318,28 @@ S5 and T29 are closed.
 | Similar-Issue Sweep | Reviewed all nine release entries, including both overlay families and the separate Windows Me image command. |
 
 P1 delivered ten README pages. All 44 relative links and anchors resolve. The nine versions list 27 file sizes, and each published file was independently compared with its frozen reference. This documentation delivery preserves the closed T29 build and result. Td S1 is closed.
+
+## M6 T30 S1 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | New |
+| Admission And Approval | Owner closed the README Td and admitted a repository-wide script cleanup. |
+| Objective | Audit all nine DOS versions, delete redundant scripts, and migrate required PowerShell/Python to CMD or CMake, using JavaScript only if necessary. |
+| Non-goals | DOS instruction and target-byte changes. |
+| Reference Baseline | main at 0d4ee28; 78 tracked CMD/BAT files across nine versions. |
+| Candidate Proposal | Remove obsolete Windows Me baseline branches and duplicate probe launch wrappers, preserve necessary historical build/test steps, and repair verified external tool paths. |
+| Files And ABI Surface | Script entry points, tool manifests, probe instructions and the script ledger. |
+| Applicable Rules | [Execution](../../../../v7.10.1998/extras/docs/rules/EXECUTION.md); current owner instructions permit CMD, CMake and the JavaScript fallback. |
+| Verification | Audit tracked and ignored source paths, trace production/test references, validate tool hashes, then run affected production builds and compare all three products. |
+| Expected Markers | Every frozen script has a disposition; no retained Python/PowerShell file; production entry points pass. |
+| Asset Needs | Existing local target files and the fixed historical DOSBox/compiler tools. |
+| Reporting Requirements | Report deleted, changed and unchanged scripts and the results of affected builds. |
+| Stop Conditions | Diagnose actual build errors and missing dependencies before claiming verification. |
+| Exit Criteria | Script dispositions implemented and verified, closure audit recorded and changes pushed. |
+| Original Owner Request | Close the prior task, admit a new T, remove unnecessary scripts and convert required PowerShell/Python to CMD/CMake or JavaScript. |
+| Similar-Issue Sweep | Nine version roots, ignored source paths, wrappers, build archives and language runtime calls. |
+
+P1 is active. The README Td remains closed. The initial scan found 78 CMD/BAT files and no Python, PowerShell or other interpreted script files outside generated build/asset/target directories.
+
+P1 removed five scripts and modified six of the frozen 78. The remaining 67 are unchanged. Required DOS build phases and regression BAT probes retain their original bodies. The Me image build now has a single native source-build path. All 224 relocated tool-list records retain their expected hashes. DOS 6.20 and Me IO image builds pass their byte comparisons; verification of the other entry points is underway. The [script ledger](../etc/T30-script-audit.tsv) records each disposition.
